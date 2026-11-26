@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("/fonts/BeVietnamPro-Regular.ttf");
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("/fonts/BeVietnamPro-Medium.ttf");
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("/fonts/BeVietnamPro-Bold.ttf");
+  font-weight: 700;
+}
+
+@theme {
+  --color-orange: #f35f3a;
+  --color-navy: #242d51;
+  --color-night: #1d1e26;
+  --color-peach: #fff3ef;
+  --font-sans: "Be Vietnam Pro", sans-serif;
+}
+
+@layer components {
+  .page-wrap {
+    @apply mx-auto max-w-6xl px-6 md:px-10;
+  }
+
+  .btn-primary {
+    @apply inline-block cursor-pointer rounded-full bg-orange px-8 py-3 text-sm font-bold text-white hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy;
+  }
+
+  .nav-link {
+    @apply hover:text-orange focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy;
+  }
+
+  .footer-link {
+    @apply hover:text-orange focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white;
+  }
+
+  .icon-link {
+    @apply inline-block hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white;
+  }
+
+  .badge {
+    @apply inline-block rounded-full bg-orange px-6 py-2 text-sm font-bold text-white;
+  }
+
+  .dot {
+    @apply h-3 w-3 cursor-pointer rounded-full border border-orange hover:bg-orange/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy;
+  }
+
+  .field {
+    @apply w-full rounded-full border border-gray-300 bg-white px-6 py-3 text-sm text-navy hover:bg-peach focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange;
+  }
+
+  .error-text {
+    @apply mt-2 text-sm text-orange;
+  }
+}
