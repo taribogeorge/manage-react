@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage landing page</title>
+  <script src="Tailwind.js"></script>
+
+  <style type="text/tailwindcss">
+    @font-face {
+      font-family: "Be Vietnam Pro";
+      src: url("fonts/BeVietnamPro-Regular.ttf");
+      font-weight: 400;
+    }
+    @font-face {
+      font-family: "Be Vietnam Pro";
+      src: url("fonts/BeVietnamPro-Medium.ttf");
+      font-weight: 500;
+    }
+    @font-face {
+      font-family: "Be Vietnam Pro";
+      src: url("fonts/BeVietnamPro-Bold.ttf");
+      font-weight: 700;
+    }
+
+    @theme {
+      --color-orange: #f35f3a;
+      --color-navy: #242d51;
+      --color-night: #1d1e26;
+      --color-peach: #fff3ef;
+      --font-sans: "Be Vietnam Pro", sans-serif;
+    }
+
+    @layer components {
+      .page-wrap {
+        @apply mx-auto max-w-6xl px-6 md:px-10;
+      }
+      .btn-primary {
+        @apply inline-block cursor-pointer rounded-full bg-orange px-8 py-3 text-sm font-bold text-white hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy;
+      }
+      .section-text-md {
+        @apply text-center md:text-left;
+      }
+      .main-nav a, .menu-links a {
+        @apply hover:text-orange focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy;
+      }
+      .badge {
+        @apply inline-block rounded-full bg-orange px-6 py-2 text-sm font-bold text-white;
+      }
+      .feature-title {
+        @apply text-base font-bold text-navy;
+      }
+      .feature-text {
+        @apply col-span-2 mt-2 text-gray-500 md:col-span-1 md:col-start-2;
+      }
+      .section-li {
+        @apply grid grid-cols-[auto_1fr] items-center gap-x-4;
+      }
+      .article-style {
+        @apply w-full shrink-0 snap-start bg-gray-50 px-6 pb-8 text-center md:w-1/3;
+      }
+      .article-avatar {
+        @apply mx-auto -mt-8 h-16 w-16 rounded-full object-cover;
+      }
+      .article-h3 {
+        @apply mt-4 font-bold text-navy;
+      }
+      .article-p {
+        @apply mt-4 text-base text-gray-500;
+      }
+      .dot {
+        @apply h-3 w-3 cursor-pointer rounded-full border border-orange hover:bg-orange/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy;
+      }
+      .field {
+        @apply w-full rounded-full border border-gray-300 bg-white px-6 py-3 text-sm text-navy hover:bg-peach focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange;
+      }
+      .error-text {
+        @apply mt-2 text-sm text-orange;
+      }
+      .footer-nav a {
+        @apply hover:text-orange focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white;
+      }
+      .social-icons a {
+        @apply inline-block hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-wrap relative z-20 flex items-center justify-between bg-white py-6">
+    <img src="images/logo.svg" alt="Manage logo">
+
+    <nav class="hidden md:block">
+      <ul class="main-nav flex gap-8 text-sm text-navy">
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">Product</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Community</a></li>
+      </ul>
+    </nav>
+
+    <a href="#" class="btn-primary hidden md:block">Get Started</a>
+
+    <button type="button" class="menu-button-js hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy md:hidden" aria-label="Open menu" aria-expanded="false">
+      <img src="images/icon-hamburger.svg" class="menu-icon-js" alt="">
+    </button>
+  </header>
+
+  <div class="mobile-menu-js hidden fixed inset-0 z-10 bg-black/50 px-6 pt-24 md:hidden">
+    <nav class="rounded bg-white p-8 text-center font-bold text-navy">
+      <ul class="menu-links space-y-6">
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">Product</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Community</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <main class="page-wrap">
+    <section class="section-text-md flex flex-col-reverse items-center gap-10 py-10 md:flex-row">
+      <div class="md:w-1/2">
+        <h1 class="text-4xl font-bold text-navy md:text-5xl">Bring everyone together to build better products.</h1>
+        <p class="mt-6 text-base text-gray-500">Manage makes it simple for software teams to plan day-to-day tasks while keeping the larger team goals in view.</p>
+        <a href="#" class="btn-primary mt-8">Get Started</a>
+      </div>
+      <img src="images/illustration-intro.svg" alt="" class="w-full md:-mr-6 md:w-1/2">
+    </section>
+
+    <section class="flex flex-col gap-10 py-16 md:flex-row">
+      <div class="section-text-md md:w-1/2">
+        <h2 class="text-3xl font-bold text-navy">What’s different about Manage?</h2>
+        <p class="mt-6 text-base text-gray-500">Manage provides all the functionality your team needs, without the complexity. Our software is tailor-made for modern digital product teams.</p>
+      </div>
+
+      <ol class="space-y-10 text-left md:mt-1 md:w-1/2">
+        <li class="section-li">
+          <span class="badge">01</span>
+          <h3 class="feature-title">Track company-wide progress</h3>
+          <p class="feature-text">See how your day-to-day tasks fit into the wider vision. Go from tracking progress at the milestone level all the way done to the smallest of details. Never lose sight of the bigger picture again.</p>
+        </li>
+
+        <li class="section-li">
+          <span class="badge">02</span>
+          <h3 class="feature-title">Advanced built-in reports</h3>
+          <p class="feature-text">Set internal delivery estimates and track progress toward company goals. Our customisable dashboard helps you build out the reports you need to keep key stakeholders informed.</p>
+        </li>
+
+        <li class="section-li">
+          <span class="badge">03</span>
+          <h3 class="feature-title">Everything you need in one place</h3>
+          <p class="feature-text">Stop jumping from one service to another to communicate, store files, track tasks and share documents. Manage offers an all-in-one team productivity solution.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="py-16">
+      <h2 class="text-center text-3xl font-bold text-navy">What they’ve said</h2>
+
+      <div class="slider-js relative mt-16 flex snap-x snap-mandatory gap-8 overflow-x-auto pt-10">
+        <article class="article-style">
+          <img src="images/avatar-anisha.png" alt="" class="article-avatar">
+          <h3 class="article-h3">Anisha Li</h3>
+          <p class="article-p">Manage has supercharged our team’s workflow. The ability to maintain visibility on larger milestones at all times keeps everyone motivated.</p>
+        </article>
+
+        <article class="article-style">
+          <img src="images/avatar-ali.png" alt="" class="article-avatar">
+          <h3 class="article-h3">Ali Bravo</h3>
+          <p class="article-p">We have been able to cancel so many other subscriptions since using Manage. There is no more cross-channel confusion and everyone is much more focused.</p>
+        </article>
+
+        <article class="article-style">
+          <img src="images/avatar-richard.png" alt="" class="article-avatar">
+          <h3 class="article-h3">Richard Watts</h3>
+          <p class="article-p">Manage allows us to provide structure and process. It keeps us organized and focused. I can’t stop recommending them to everyone I talk to!</p>
+        </article>
+
+        <article class="article-style">
+          <img src="images/avatar-shanai.png" alt="" class="article-avatar">
+          <h3 class="article-h3">Shanai Gough</h3>
+          <p class="article-p">Their software allows us to track, manage and collaborate on our projects from anywhere. It keeps the whole team in-sync without being intrusive.</p>
+        </article>
+      </div>
+
+      <div class="dots-js mt-8 flex justify-center gap-3"></div>
+
+      <div class="mt-10 text-center">
+        <a href="#" class="btn-primary">Get Started</a>
+      </div>
+
+      <form class="testimonial-form-js mx-auto mt-16 max-w-xl space-y-4 text-left" novalidate>
+        <h3 class="text-center text-2xl font-bold text-navy">Add your testimonial</h3>
+
+        <div>
+          <label for="t-name" class="mb-1 block text-sm font-bold text-navy">Name</label>
+          <input id="t-name" type="text" class="t-name-js field">
+          <p class="t-name-error-js error-text" role="alert"></p>
+        </div>
+
+        <div>
+          <label for="t-quote" class="mb-1 block text-sm font-bold text-navy">Testimonial</label>
+          <textarea id="t-quote" rows="4" class="t-quote-js field rounded-3xl"></textarea>
+          <p class="t-quote-error-js error-text" role="alert"></p>
+        </div>
+
+        <div>
+          <label for="t-photo" class="mb-1 block text-sm font-bold text-navy">Photo</label>
+          <input id="t-photo" type="file" accept="image/*" class="t-photo-js field">
+          <p class="t-photo-error-js error-text" role="alert"></p>
+        </div>
+
+        <div class="text-center">
+          <button type="submit" class="btn-primary">Add testimonial</button>
+          <p class="t-message-js mt-3 text-sm font-bold text-navy" role="status"></p>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <section class="mt-20 bg-orange bg-cover bg-center bg-[url(images/bg-simplify-section-mobile.svg)] md:bg-[url(images/bg-simplify-section-desktop.svg)]">
+    <div class="page-wrap flex flex-col items-center gap-8 py-16 text-center md:flex-row md:justify-between md:text-left">
+      <h2 class="text-4xl font-medium text-white md:max-w-md">Simplify how your team works today.</h2>
+      <a href="#" class="btn-primary bg-white text-orange hover:bg-peach">Get Started</a>
+    </div>
+  </section>
+
+  <footer class="bg-night text-white">
+    <div class="page-wrap flex flex-col items-center gap-10 py-12 md:flex-row md:items-start md:justify-between">
+
+      <div class="flex flex-col items-center gap-8 md:items-start">
+        <img src="images/logo.svg" alt="Manage" class="brightness-0 invert">
+
+        <ul class="social-icons flex gap-4">
+          <li><a href="#"><img src="images/icon-facebook.svg" alt="Facebook"></a></li>
+          <li><a href="#"><img src="images/icon-youtube.svg" alt="YouTube"></a></li>
+          <li><a href="#"><img src="images/icon-twitter.svg" alt="Twitter"></a></li>
+          <li><a href="#"><img src="images/icon-pinterest.svg" alt="Pinterest"></a></li>
+          <li><a href="#"><img src="images/icon-instagram.svg" alt="Instagram"></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer-nav grid grid-flow-col grid-rows-4 gap-x-16 gap-y-3 text-center text-sm md:text-left">
+        <a href="#">Home</a>
+        <a href="#">Pricing</a>
+        <a href="#">Products</a>
+        <a href="#">About Us</a>
+        <a href="#">Careers</a>
+        <a href="#">Community</a>
+        <a href="#">Privacy Policy</a>
+      </nav>
+
+      <div class="text-center md:text-right">
+        <form class="newsletter-js flex gap-3" novalidate>
+          <label for="email" class="sr-only">Email address</label>
+          <input type="email" id="email" placeholder="Updates in your inbox…" class="email-input-js field">
+          <button type="submit" class="btn-primary">Go</button>
+        </form>
+        <p class="email-error-js error-text text-left" role="alert"></p>
+        <p class="mt-8 text-sm text-gray-500">Copyright 2020. All Rights Reserved</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // MENU
+    const menuButton = document.querySelector(".menu-button-js");
+    const menuIcon = document.querySelector(".menu-icon-js");
+    const mobileMenu = document.querySelector(".mobile-menu-js");
+
+    menuButton.addEventListener("click", function () {
+      const isHidden = mobileMenu.classList.contains("hidden");
+
+      if (isHidden) {
+        mobileMenu.classList.remove("hidden");
+        menuIcon.src = "images/icon-close.svg";
+        menuButton.setAttribute("aria-label", "Close menu");
+        menuButton.setAttribute("aria-expanded", "true");
+      } else {
+        mobileMenu.classList.add("hidden");
+        menuIcon.src = "images/icon-hamburger.svg";
+        menuButton.setAttribute("aria-label", "Open menu");
+        menuButton.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    // SLIDER AND DOTS
+    const slider = document.querySelector(".slider-js");
+    const dotsBox = document.querySelector(".dots-js");
+
+    function getStep() {
+      if (slider.children.length < 2) {
+        return slider.clientWidth;
+      }
+      return slider.children[1].offsetLeft - slider.children[0].offsetLeft;
+    }
+
+    function showActiveDot() {
+      const dots = document.querySelectorAll(".dot-js");
+      const index = Math.round(slider.scrollLeft / getStep());
+
+      dots.forEach(function (dot, position) {
+        if (position === index) {
+          dot.classList.add("bg-orange");
+        } else {
+          dot.classList.remove("bg-orange");
+        }
+      });
+    }
+
+    function renderDots() {
+      dotsBox.innerHTML = "";
+
+      for (let i = 0; i < slider.children.length; i = i + 1) {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "dot dot-js";
+        dot.setAttribute("aria-label", "Show testimonial " + (i + 1));
+
+        dot.addEventListener("click", function () {
+          slider.scrollTo({ left: i * getStep(), behavior: "smooth" });
+        });
+
+        dotsBox.appendChild(dot);
+      }
+
+      showActiveDot();
+    }
+
+    slider.addEventListener("scroll", showActiveDot);
+
+    // TESTIMONIALS SAVED IN LOCALSTORAGE
+    const STORAGE_KEY = "manage-testimonials";
+
+    function loadSaved() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved === null) {
+          return [];
+        }
+        return JSON.parse(saved);
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function saveList(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch (error) {
+        console.error("Could not save the testimonial", error);
+      }
+    }
+
+    function createCard(item) {
+      const card = document.createElement("article");
+      card.className = "article-style";
+
+      const picture = document.createElement("img");
+      picture.src = item.image;
+      picture.alt = "";
+      picture.className = "article-avatar";
+
+      const name = document.createElement("h3");
+      name.className = "article-h3";
+      name.textContent = item.name;
+
+      const quote = document.createElement("p");
+      quote.className = "article-p";
+      quote.textContent = item.quote;
+
+      card.appendChild(picture);
+      card.appendChild(name);
+      card.appendChild(quote);
+      return card;
+    }
+
+    const savedList = loadSaved();
+
+    savedList.forEach(function (item) {
+      slider.appendChild(createCard(item));
+    });
+
+    renderDots();
+
+    // TESTIMONIAL FORM
+    const testimonialForm = document.querySelector(".testimonial-form-js");
+    const nameInput = document.querySelector(".t-name-js");
+    const quoteInput = document.querySelector(".t-quote-js");
+    const photoInput = document.querySelector(".t-photo-js");
+    const nameError = document.querySelector(".t-name-error-js");
+    const quoteError = document.querySelector(".t-quote-error-js");
+    const photoError = document.querySelector(".t-photo-error-js");
+    const formMessage = document.querySelector(".t-message-js");
+
+    // Shrinks the photo to a small square so it fits in localStorage.
+    function resizePhoto(file) {
+      return new Promise(function (resolve) {
+        const reader = new FileReader();
+
+        reader.onload = function () {
+          const picture = new Image();
+
+          picture.onload = function () {
+            const size = 128;
+            const canvas = document.createElement("canvas");
+            canvas.width = size;
+            canvas.height = size;
+
+            const context = canvas.getContext("2d");
+            const side = Math.min(picture.width, picture.height);
+            const startX = (picture.width - side) / 2;
+            const startY = (picture.height - side) / 2;
+
+            context.drawImage(picture, startX, startY, side, side, 0, 0, size, size);
+            resolve(canvas.toDataURL("image/jpeg", 0.8));
+          };
+
+          picture.src = reader.result;
+        };
+
+        reader.readAsDataURL(file);
+      });
+    }
+
+    testimonialForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const name = nameInput.value.trim();
+      const quote = quoteInput.value.trim();
+      const file = photoInput.files[0];
+      let hasError = false;
+
+      nameError.textContent = "";
+      quoteError.textContent = "";
+      photoError.textContent = "";
+      formMessage.textContent = "";
+
+      if (name === "") {
+        nameError.textContent = "Please enter your name";
+        hasError = true;
+      }
+
+      if (quote === "") {
+        quoteError.textContent = "Please write your testimonial";
+        hasError = true;
+      }
+
+      if (!file) {
+        photoError.textContent = "Please add a photo";
+        hasError = true;
+      } else if (file.type.startsWith("image/") === false) {
+        photoError.textContent = "Please choose an image file";
+        hasError = true;
+      }
+
+      if (hasError) {
+        return;
+      }
+
+      resizePhoto(file).then(function (smallPhoto) {
+        const newItem = { name: name, quote: quote, image: smallPhoto };
+        const list = loadSaved();
+        list.push(newItem);
+        saveList(list);
+
+        slider.appendChild(createCard(newItem));
+        renderDots();
+        slider.scrollTo({ left: slider.scrollWidth, behavior: "smooth" });
+
+        testimonialForm.reset();
+        formMessage.textContent = "Thank you. Your testimonial was added.";
+      });
+    });
+
+    // EMAIL CHECK
+    const newsletterForm = document.querySelector(".newsletter-js");
+    const emailInput = document.querySelector(".email-input-js");
+    const emailError = document.querySelector(".email-error-js");
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    newsletterForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const email = emailInput.value.trim();
+
+      if (email === "") {
+        emailError.textContent = "Please enter your email address";
+      } else if (emailPattern.test(email) === false) {
+        emailError.textContent = "Please enter a valid email address";
+      } else {
+        emailError.textContent = "";
+        newsletterForm.reset();
+      }
+    });
+  </script>
+</body>
+</html>
